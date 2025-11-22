@@ -177,20 +177,23 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
         Date tanggalLahir = dateChooserTanggalLahir.getDate();
         if (tanggalLahir != null) {
-            // Menghitung umur dan hari ulang tahun berikutnya
-            LocalDate lahir =
-            tanggalLahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-            LocalDate sekarang = LocalDate.now();
-            String umur = helper.hitungUmurDetail(lahir, sekarang);
-            txtUmur.setText(umur);
-            // Menghitung tanggal ulang tahun berikutnya
-            LocalDate ulangTahunBerikutnya = helper.hariUlangTahunBerikutnya(lahir, sekarang);
-            String hariUlangTahunBerikutnya = helper.getDayOfWeekInIndonesian(ulangTahunBerikutnya);
+        // Menghitung umur dan hari ulang tahun berikutnya
+        LocalDate lahir =
+        tanggalLahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate sekarang = LocalDate.now();
+        String umur = helper.hitungUmurDetail(lahir, sekarang);
+        txtUmur.setText(umur);
+        // Menghitung tanggal ulang tahun berikutnya
+        LocalDate ulangTahunBerikutnya =
+        helper.hariUlangTahunBerikutnya(lahir, sekarang);
+        String hariUlangTahunBerikutnya =
+        helper.getDayOfWeekInIndonesian(ulangTahunBerikutnya);
 
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-            String tanggalUlangTahunBerikutnya = ulangTahunBerikutnya.format(formatter);
-            txtHariUlangTahunBerikutnya.setText(hariUlangTahunBerikutnya + "(" + tanggalUlangTahunBerikutnya + ")");
+        String tanggalUlangTahunBerikutnya =
+        ulangTahunBerikutnya.format(formatter);
+        txtHariUlangTahunBerikutnya.setText(hariUlangTahunBerikutnya + "(" + tanggalUlangTahunBerikutnya + ")");
         }
         
         // Set stop flag untuk thread sebelumnya
@@ -206,7 +209,8 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         peristiwaThread = new Thread(() -> {
             try {
                 txtAreaPeristiwa.setText("Tunggu, sedang mengambil data...\n");
-                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya, txtAreaPeristiwa, () -> stopFetching);
+                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya ,
+                txtAreaPeristiwa, () -> stopFetching);
                 if (!stopFetching) {
                     javax.swing.SwingUtilities.invokeLater(() -> txtAreaPeristiwa.append("Selesai mengambil data peristiwa"));
                 }
