@@ -9,13 +9,14 @@ import java.util.Date;
 
 /**
  *
- * @author Sudirwo
+ * @author
  */
 public class PenghitungUmurFrame extends javax.swing.JFrame {
 
         private PenghitungUmurHelper helper;
         private volatile boolean stopFetching = false;
         private Thread peristiwaThread;
+        private LocalDate ulangTahunBerikutnya;
         
     /**
      * Creates new form PenghitungUmurFrame
@@ -184,7 +185,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         String umur = helper.hitungUmurDetail(lahir, sekarang);
         txtUmur.setText(umur);
         // Menghitung tanggal ulang tahun berikutnya
-        LocalDate ulangTahunBerikutnya =
+        ulangTahunBerikutnya =
         helper.hariUlangTahunBerikutnya(lahir, sekarang);
         String hariUlangTahunBerikutnya =
         helper.getDayOfWeekInIndonesian(ulangTahunBerikutnya);
@@ -209,14 +210,24 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         peristiwaThread = new Thread(() -> {
             try {
                 txtAreaPeristiwa.setText("Tunggu, sedang mengambil data...\n");
-                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya ,
-                txtAreaPeristiwa, () -> stopFetching);
+
+                helper.getPeristiwaBarisPerBaris(
+                    ulangTahunBerikutnya,
+                    txtAreaPeristiwa,
+                    () -> stopFetching
+                );
+
                 if (!stopFetching) {
-                    javax.swing.SwingUtilities.invokeLater(() -> txtAreaPeristiwa.append("Selesai mengambil data peristiwa"));
+                    javax.swing.SwingUtilities.invokeLater(() ->
+                        txtAreaPeristiwa.append("Selesai mengambil data peristiwa\n")
+                    );
                 }
+
             } catch (Exception e) {
                 if (Thread.currentThread().isInterrupted()) {
-                    javax.swing.SwingUtilities.invokeLater(() -> txtAreaPeristiwa.setText("Pengambilan data dibatalkan.\n"));
+                    javax.swing.SwingUtilities.invokeLater(() ->
+                        txtAreaPeristiwa.setText("Pengambilan data dibatalkan.\n")
+                    );
                 }
             }
         });
