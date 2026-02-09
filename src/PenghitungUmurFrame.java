@@ -2,6 +2,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import javax.swing.JOptionPane;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -13,10 +14,9 @@ import java.util.Date;
  */
 public class PenghitungUmurFrame extends javax.swing.JFrame {
 
-        private PenghitungUmurHelper helper;
-        private volatile boolean stopFetching = false;
-        private Thread peristiwaThread;
-        private LocalDate ulangTahunBerikutnya;
+    private PenghitungUmurHelper helper;
+    private volatile boolean stopFetching = false; 
+    private Thread peristiwaThread;
         
     /**
      * Creates new form PenghitungUmurFrame
@@ -39,31 +39,26 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        dateChooserTanggalLahir = new com.toedter.calendar.JDateChooser();
         txtUmur = new javax.swing.JTextField();
         txtHariUlangTahunBerikutnya = new javax.swing.JTextField();
         btnHitung = new javax.swing.JButton();
-        btnKeluar = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtAreaPeristiwa = new javax.swing.JTextArea();
+        pilihTanggal = new com.toedter.calendar.JDateChooser();
+        btnKeluar = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        btnReset = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Aplikasi Penghitung Umur");
 
-        jLabel1.setText("Pilih Tanggal Lahir");
+        jLabel1.setText("Pilih Hari Ultah Anda :");
 
-        jLabel2.setText("Umur Anda");
+        jLabel2.setText("Umur Anda saat ini :");
 
-        jLabel3.setText("Hari Ulang Tahun Berikutnya");
-
-        dateChooserTanggalLahir.setDateFormatString("dd MM yyyy");
-        dateChooserTanggalLahir.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                dateChooserTanggalLahirPropertyChange(evt);
-            }
-        });
+        jLabel3.setText("Hari Ulang Tahun Berikutnya :");
 
         txtHariUlangTahunBerikutnya.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -78,14 +73,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
             }
         });
 
-        btnKeluar.setText("Keluar");
-        btnKeluar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnKeluarActionPerformed(evt);
-            }
-        });
-
-        jPanel2.setLayout(new java.awt.GridLayout());
+        jPanel2.setLayout(new java.awt.GridLayout(1, 0));
 
         txtAreaPeristiwa.setColumns(20);
         txtAreaPeristiwa.setRows(20);
@@ -93,58 +81,89 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
 
         jPanel2.add(jScrollPane1);
 
+        pilihTanggal.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                pilihTanggalPropertyChange(evt);
+            }
+        });
+
+        btnKeluar.setText("Keluar");
+        btnKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKeluarActionPerformed(evt);
+            }
+        });
+
+        jLabel5.setText("Peristiwa di Hari Ultah Anda :");
+
+        btnReset.setText("Reset");
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGap(22, 22, 22)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel3))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(txtUmur, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                    .addComponent(pilihTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(btnHitung))
+                                .addComponent(txtHariUlangTahunBerikutnya))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(60, 60, 60)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel2)
-                                    .addComponent(jLabel1)))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel3)))
-                        .addGap(35, 35, 35)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(dateChooserTanggalLahir, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnHitung)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(txtUmur)
-                            .addComponent(txtHariUlangTahunBerikutnya, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(35, Short.MAX_VALUE))
+                                .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel5)))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel1)
-                    .addComponent(dateChooserTanggalLahir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnHitung)
-                        .addComponent(btnKeluar)))
+                .addGap(20, 20, 20)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(pilihTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1))
+                        .addGap(7, 7, 7)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtUmur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2))
+                        .addGap(7, 7, 7)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtHariUlangTahunBerikutnya, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3)))
+                    .addComponent(btnHitung))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtUmur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnReset)
+                    .addComponent(btnKeluar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
+                .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtHariUlangTahunBerikutnya, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -159,79 +178,89 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel4)
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(90, Short.MAX_VALUE))
+                .addContainerGap(84, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(42, 42, 42)
+                .addGap(30, 30, 30)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // Method btnHitung yang sudah diperbaiki logic-nya
     private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
         // TODO add your handling code here:
-        Date tanggalLahir = dateChooserTanggalLahir.getDate();
+        // Mengambil tanggal dari JDateChooser
+        java.util.Date tanggalLahir = pilihTanggal.getDate();
+
         if (tanggalLahir != null) {
-        // Menghitung umur dan hari ulang tahun berikutnya
-        LocalDate lahir =
-        tanggalLahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-        LocalDate sekarang = LocalDate.now();
-        String umur = helper.hitungUmurDetail(lahir, sekarang);
-        txtUmur.setText(umur);
-        // Menghitung tanggal ulang tahun berikutnya
-        ulangTahunBerikutnya =
-        helper.hariUlangTahunBerikutnya(lahir, sekarang);
-        String hariUlangTahunBerikutnya =
-        helper.getDayOfWeekInIndonesian(ulangTahunBerikutnya);
+            // 1. Konversi Tanggal dan Hitung Umur
+            java.time.LocalDate lahir = tanggalLahir.toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate();
+            java.time.LocalDate sekarang = java.time.LocalDate.now();
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            // Menampilkan umur detail ke JTextField
+            txtUmur.setText(helper.hitungUmurDetail(lahir, sekarang));
 
-        String tanggalUlangTahunBerikutnya =
-        ulangTahunBerikutnya.format(formatter);
-        txtHariUlangTahunBerikutnya.setText(hariUlangTahunBerikutnya + "(" + tanggalUlangTahunBerikutnya + ")");
-        }
-        
-        // Set stop flag untuk thread sebelumnya
-        stopFetching = true;
-        if (peristiwaThread != null && peristiwaThread.isAlive()) {
-            peristiwaThread.interrupt(); // Beri sinyal ke thread untuk berhenti
-        }
-        
-        // Reset flag untuk thread baru
-        stopFetching = false;
-        
-        // Mendapatkan peristiwa penting secara asinkron
-        peristiwaThread = new Thread(() -> {
-            try {
-                txtAreaPeristiwa.setText("Tunggu, sedang mengambil data...\n");
+            // 2. Hitung Ulang Tahun Berikutnya
+            java.time.LocalDate ultahBerikutnya = helper.hariUlangTahunBerikutnya(lahir, sekarang);
+            String hariIndo = helper.getDayOfWeekInIndonesian(ultahBerikutnya);
+            java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-                helper.getPeristiwaBarisPerBaris(
-                    ulangTahunBerikutnya,
-                    txtAreaPeristiwa,
-                    () -> stopFetching
-                );
+            // Menampilkan hari dan tanggal ulang tahun berikutnya
+            txtHariUlangTahunBerikutnya.setText(hariIndo + ", " + ultahBerikutnya.format(fmt));
 
-                if (!stopFetching) {
-                    javax.swing.SwingUtilities.invokeLater(() ->
-                        txtAreaPeristiwa.append("Selesai mengambil data peristiwa\n")
-                    );
-                }
+            // 3. Alur Pengambilan Peristiwa (Multithreading)
 
-            } catch (Exception e) {
-                if (Thread.currentThread().isInterrupted()) {
-                    javax.swing.SwingUtilities.invokeLater(() ->
-                        txtAreaPeristiwa.setText("Pengambilan data dibatalkan.\n")
-                    );
-                }
+            // Hentikan thread/proses pengambilan peristiwa yang lama jika masih berjalan
+            stopFetching = true;
+            if (peristiwaThread != null && peristiwaThread.isAlive()) {
+                peristiwaThread.interrupt(); // Mengirim sinyal interupsi ke thread
             }
-        });
-        peristiwaThread.start();
+
+            // Reset status stopFetching ke false agar thread baru bisa berjalan
+            stopFetching = false;
+
+            // Membuat thread baru agar UI tidak membeku (freeze) saat mengambil data dari internet
+            peristiwaThread = new Thread(() -> {
+                try {
+                    // Set teks loading di awal
+                    javax.swing.SwingUtilities.invokeLater(() -> 
+                        txtAreaPeristiwa.setText("Sedang mengambil data peristiwa sejarah...\n")
+                    );
+
+                    // Memanggil helper untuk mengambil data peristiwa secara baris per baris
+                    helper.getPeristiwaBarisPerBaris(lahir, txtAreaPeristiwa, () -> stopFetching);
+
+                    // Jika setelah selesai ternyata tidak ada data yang masuk
+                    javax.swing.SwingUtilities.invokeLater(() -> {
+                        if (txtAreaPeristiwa.getText().equals("Sedang mengambil data peristiwa sejarah...\n")) {
+                            txtAreaPeristiwa.setText("Tidak ada data peristiwa ditemukan untuk tanggal ini.");
+                        }
+                    });
+
+                } catch (Exception e) {
+                    javax.swing.SwingUtilities.invokeLater(() -> 
+                        txtAreaPeristiwa.setText("Gagal mengambil data: " + e.getMessage())
+                    );
+                }
+            });
+
+            // Menjalankan thread
+            peristiwaThread.start();
+
+        } else {
+            // Validasi jika user belum memilih tanggal
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                    "Silakan pilih tanggal lahir terlebih dahulu!", 
+                    "Peringatan", 
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
 
     }//GEN-LAST:event_btnHitungActionPerformed
 
@@ -239,23 +268,62 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtHariUlangTahunBerikutnyaActionPerformed
 
+    // Tombol Keluar dengan JOption Validasi
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         // TODO add your handling code here:
-        System.exit(0);
+        int pilihan = JOptionPane.showConfirmDialog(this, "Yakin ingin keluar?", "Konfirmasi", JOptionPane.YES_NO_OPTION); 
+        if (pilihan == JOptionPane.YES_OPTION) {
+            System.exit(0); 
+        }
     }//GEN-LAST:event_btnKeluarActionPerformed
 
     private void dateChooserTanggalLahirPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_dateChooserTanggalLahirPropertyChange
         // TODO add your handling code here:
-        txtUmur.setText("");
-        txtHariUlangTahunBerikutnya.setText("");
-        
-        // Hentikan thread yang sedang berjalan saat tanggal lahir berubah
+  
+    }//GEN-LAST:event_dateChooserTanggalLahirPropertyChange
+
+    // Menghapus hasil saat tanggal diubah (PropertyChange)
+    private void pilihTanggalPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_pilihTanggalPropertyChange
+        // TODO add your handling code here:
+        // Setiap kali tanggal diubah, kita hentikan proses pencarian peristiwa yang lama
         stopFetching = true;
         if (peristiwaThread != null && peristiwaThread.isAlive()) {
             peristiwaThread.interrupt();
         }
+
+        // Bersihkan layar agar user tahu data sedang disiapkan ulang
+        txtUmur.setText("");
+        txtHariUlangTahunBerikutnya.setText("");
         txtAreaPeristiwa.setText("");
-    }//GEN-LAST:event_dateChooserTanggalLahirPropertyChange
+    }//GEN-LAST:event_pilihTanggalPropertyChange
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        // TODO add your handling code here:
+        // Tampilkan konfirmasi sebelum mereset
+        int pilihan = javax.swing.JOptionPane.showConfirmDialog(this, 
+                "Apakah Anda yakin ingin mereset semua data?", 
+                "Konfirmasi Reset", 
+                javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (pilihan == javax.swing.JOptionPane.YES_OPTION) {
+            // 1. Hentikan proses pengambilan data peristiwa (Stop Fetching)
+            stopFetching = true;
+            if (peristiwaThread != null && peristiwaThread.isAlive()) {
+                peristiwaThread.interrupt(); // Memaksa thread berhenti
+            }
+
+            // 2. Kosongkan input JDateChooser
+            pilihTanggal.setDate(null);
+
+            // 3. Kosongkan semua field output
+            txtUmur.setText("");
+            txtHariUlangTahunBerikutnya.setText("");
+            txtAreaPeristiwa.setText("");
+
+            // 4. Kembalikan fokus ke input tanggal
+            pilihTanggal.requestFocus();
+        }
+    }//GEN-LAST:event_btnResetActionPerformed
 
     /**
      * @param args the command line arguments
@@ -295,14 +363,16 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnHitung;
     private javax.swing.JButton btnKeluar;
-    private com.toedter.calendar.JDateChooser dateChooserTanggalLahir;
+    private javax.swing.JButton btnReset;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private com.toedter.calendar.JDateChooser pilihTanggal;
     private javax.swing.JTextArea txtAreaPeristiwa;
     private javax.swing.JTextField txtHariUlangTahunBerikutnya;
     private javax.swing.JTextField txtUmur;
